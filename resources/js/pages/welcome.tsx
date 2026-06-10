@@ -9,91 +9,130 @@ export default function Welcome() {
         <>
             <Head title="Welcome">
                 <link rel="preconnect" href="https://fonts.bunny.net" />
-                <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+                <link href="https://fonts.bunny.net/css?family=outfit:300,400,500,600,700,800" rel="stylesheet" />
             </Head>
-            <div className="min-h-screen flex flex-col justify-between bg-gradient-to-br from-blue-50 via-white to-indigo-100 dark:from-neutral-950 dark:via-neutral-900 dark:to-neutral-950">
-                {/* Hero Section */}
-                <header className="w-full max-w-7xl mx-auto px-4 md:px-8 pt-16 pb-12 flex flex-col-reverse lg:flex-row items-center gap-12">
-                    {/* Left: Text */}
-                    <div className="flex-1 flex flex-col items-start gap-6">
-                        <h1 className="text-4xl md:text-5xl font-extrabold text-neutral-900 dark:text-white leading-tight">
-                            Sistem Pendukung Keputusan <span className="text-blue-600">TOPSIS</span>
-                        </h1>
-                        <p className="text-lg md:text-xl text-neutral-600 dark:text-neutral-300 max-w-xl">
-                            Temukan solusi terbaik dengan metode TOPSIS. Input data, evaluasi, dan dapatkan hasil peringkat alternatif secara otomatis dan visual.
-                        </p>
-                        <div className="flex gap-4 mt-2">
+            {/* Forced Dark Mode wrapper for the whole page */}
+            <div className="dark min-h-screen w-full selection:bg-emerald-500/30 selection:text-emerald-200">
+                <div className="min-h-screen flex flex-col justify-between relative overflow-hidden bg-neutral-950 text-neutral-200">
+
+                    {/* Abstract Background Effects */}
+                    <div className="absolute inset-0 z-0 pointer-events-none">
+                        <div className="absolute -top-40 -right-40 w-96 h-96 bg-emerald-500/20 rounded-full blur-[120px]"></div>
+                        <div className="absolute top-1/2 -left-40 w-96 h-96 bg-teal-600/20 rounded-full blur-[120px]"></div>
+                        <div className="absolute -bottom-40 right-1/4 w-96 h-96 bg-emerald-700/20 rounded-full blur-[120px]"></div>
+                        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTIwIDBoLTIwdjIwaDIwdi0yMHptLTE5IDE5di0xOGgxOHYxOGgtMTh6IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz48L3N2Zz4=')] opacity-20 mix-blend-overlay"></div>
+                    </div>
+
+                    {/* Navigation */}
+                    <nav className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-8 py-6 flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                            </div>
+                            <span className="text-xl font-bold tracking-tight text-white">TOPSIS<span className="text-emerald-400">.</span></span>
+                        </div>
+                        <div className="flex gap-4">
                             {auth.user ? (
                                 <Link href={route('dashboard')}>
-                                    <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-semibold shadow-md">
-                                        Dashboard
+                                    <Button className="glass-panel text-white hover:bg-white/20 transition-all">Dashboard</Button>
+                                </Link>
+                            ) : (
+                                <>
+                                    <Link href={route('login')} className="hidden sm:inline-flex">
+                                        <Button variant="ghost" className="text-neutral-300 hover:text-white hover:bg-white/10">Login</Button>
+                                    </Link>
+                                    <Link href={route('register')}>
+                                        <Button className="bg-emerald-500 hover:bg-emerald-600 text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all">Mulai Sekarang</Button>
+                                    </Link>
+                                </>
+                            )}
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <main className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-8 flex-1 flex flex-col items-center justify-center text-center py-20 lg:py-32">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span className="text-sm font-medium text-emerald-100">Sistem Pendukung Keputusan Cerdas</span>
+                        </div>
+
+                        <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-tight mb-8 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
+                            Keputusan Terbaik, <br className="hidden md:block" />
+                            <span className="text-gradient">Lebih Cepat & Akurat.</span>
+                        </h1>
+
+                        <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mb-12 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
+                            Gunakan metode <strong className="text-white">TOPSIS</strong> untuk menganalisis data, mempertimbangkan bobot kriteria, dan menentukan alternatif paling ideal secara matematis.
+                        </p>
+
+                        <div className="flex flex-col sm:flex-row gap-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500">
+                            {auth.user ? (
+                                <Link href={route('dashboard')}>
+                                    <Button size="lg" className="h-14 px-8 text-lg font-semibold bg-emerald-500 hover:bg-emerald-600 text-white shadow-[0_0_30px_rgba(16,185,129,0.4)] rounded-full transition-all hover:scale-105">
+                                        Masuk ke Dashboard
                                     </Button>
                                 </Link>
                             ) : (
                                 <>
-                                    <Link href={route('login')}>
-                                        <Button size="lg" variant="outline" className="px-8 py-3 text-lg font-semibold">
-                                            Login
+                                    <Link href={route('register')}>
+                                        <Button size="lg" className="h-14 px-8 text-lg font-semibold bg-emerald-500 hover:bg-emerald-600 text-white shadow-[0_0_30px_rgba(16,185,129,0.4)] rounded-full transition-all hover:scale-105">
+                                            Coba Gratis Sekarang
                                         </Button>
                                     </Link>
-                                    <Link href={route('register')}>
-                                        <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-semibold shadow-md">
-                                            Register
+                                    <Link href={route('login')}>
+                                        <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-semibold glass-panel rounded-full text-white border-white/20 hover:bg-white/10 transition-all">
+                                            Masuk
                                         </Button>
                                     </Link>
                                 </>
                             )}
                         </div>
-                    </div>
-                    {/* Right: Illustration */}
-                    <div className="flex-1 flex items-center justify-center">
-                        <svg width="380" height="320" viewBox="0 0 380 320" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-md">
-                            <ellipse cx="190" cy="160" rx="180" ry="120" fill="url(#paint0_radial)" />
-                            <rect x="60" y="80" width="260" height="160" rx="32" fill="#fff" className="dark:fill-neutral-900" stroke="#3B82F6" strokeWidth="2" />
-                            <rect x="100" y="120" width="60" height="40" rx="12" fill="#3B82F6" fillOpacity="0.8" />
-                            <rect x="180" y="120" width="60" height="40" rx="12" fill="#6366F1" fillOpacity="0.8" />
-                            <rect x="140" y="180" width="100" height="40" rx="12" fill="#06B6D4" fillOpacity="0.8" />
-                            <defs>
-                                <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientTransform="translate(190 160) scale(180 120)" gradientUnits="userSpaceOnUse">
-                                    <stop stopColor="#3B82F6" stopOpacity="0.15" />
-                                    <stop offset="1" stopColor="#6366F1" stopOpacity="0.05" />
-                                </radialGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </header>
+                    </main>
 
-                {/* Fitur Section */}
-                <section className="w-full max-w-7xl mx-auto px-4 md:px-8 pb-16">
-                    <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white mb-8 text-center">Fitur Unggulan</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        <div className="flex flex-col items-center gap-3 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-sm p-6">
-                            <svg className="w-10 h-10 text-blue-600 mb-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 6v6l4 2" /></svg>
-                            <h3 className="font-semibold text-lg text-neutral-900 dark:text-white">Penilaian Alternatif</h3>
-                            <p className="text-sm text-neutral-500 dark:text-neutral-400 text-center">Input dan kelola alternatif yang akan dievaluasi secara mudah dan cepat.</p>
+                    {/* Features Grid */}
+                    <section className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-8 py-20 border-t border-white/10">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {[
+                                {
+                                    title: "Manajemen Kriteria Dinamis",
+                                    desc: "Tentukan benefit/cost dan bobot preferensi dengan sistem yang fleksibel.",
+                                    icon: <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                                },
+                                {
+                                    title: "Matriks Evaluasi Akurat",
+                                    desc: "Input nilai alternatif ke dalam matriks keputusan dengan antarmuka spreadsheet yang intuitif.",
+                                    icon: <path strokeLinecap="round" strokeLinejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-1.5A1.125 1.125 0 0118 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M20.625 4.5h-1.5C18.504 4.5 18 5.004 18 5.625m3.75 0v1.5c0 .621-.504 1.125-1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M3.375 4.5h1.5C5.496 4.5 6 5.004 6 5.625m-3.75 0v1.5c0 .621.504 1.125 1.125 1.125m0 0h1.5m-1.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m1.5-3.75C5.496 8.25 6 7.746 6 7.125v-1.5M4.875 8.25C5.496 8.25 6 8.754 6 9.375v1.5m0-5.25v5.25m0-5.25C6 5.004 6.504 4.5 7.125 4.5h9.75c.621 0 1.125.504 1.125 1.125m1.125 2.625h1.5m-1.5 0A1.125 1.125 0 0118 7.125v-1.5m1.125 2.625c-.621 0-1.125.504-1.125 1.125v1.5m2.625-3.75h-1.5m1.5 0c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125M18 5.625v5.25m0-5.25C18 5.004 18.504 4.5 19.125 4.5H20.625m-14.625 9h9.75c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125H7.125A1.125 1.125 0 016 16.875v-1.5C6 14.754 6.504 14.25 7.125 14.25z" />
+                                },
+                                {
+                                    title: "Hasil Perankingan Otomatis",
+                                    desc: "Dapatkan solusi optimal berupa peringkat alternatif dengan perhitungan jarak positif dan negatif ideal.",
+                                    icon: <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                                }
+                            ].map((feature, idx) => (
+                                <div key={idx} className="glass-card rounded-2xl p-8 animate-in fade-in slide-in-from-bottom-8 duration-700" style={{ animationDelay: `${700 + (idx * 150)}ms` }}>
+                                    <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 border border-emerald-500/20">
+                                        <svg className="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                                            {feature.icon}
+                                        </svg>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-white mb-3">{feature.title}</h3>
+                                    <p className="text-neutral-400 leading-relaxed">{feature.desc}</p>
+                                </div>
+                            ))}
                         </div>
-                        <div className="flex flex-col items-center gap-3 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-sm p-6">
-                            <svg className="w-10 h-10 text-green-600 mb-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 17l4-4 4 4m0 0V7m0 10H8" /></svg>
-                            <h3 className="font-semibold text-lg text-neutral-900 dark:text-white">Kriteria Dinamis</h3>
-                            <p className="text-sm text-neutral-500 dark:text-neutral-400 text-center">Atur kriteria penilaian, bobot, dan tipe (benefit/cost) sesuai kebutuhan.</p>
-                        </div>
-                        <div className="flex flex-col items-center gap-3 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-sm p-6">
-                            <svg className="w-10 h-10 text-purple-600 mb-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M3 3v18h18" /></svg>
-                            <h3 className="font-semibold text-lg text-neutral-900 dark:text-white">Evaluasi Matriks</h3>
-                            <p className="text-sm text-neutral-500 dark:text-neutral-400 text-center">Input nilai evaluasi dalam bentuk matriks, mudah dan efisien.</p>
-                        </div>
-                        <div className="flex flex-col items-center gap-3 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-sm p-6">
-                            <svg className="w-10 h-10 text-orange-500 mb-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 20l9-5-9-5-9 5 9 5z" /></svg>
-                            <h3 className="font-semibold text-lg text-neutral-900 dark:text-white">Visualisasi & Hasil</h3>
-                            <p className="text-sm text-neutral-500 dark:text-neutral-400 text-center">Lihat hasil perhitungan dan visualisasi data secara interaktif.</p>
-                        </div>
-                    </div>
-                </section>
+                    </section>
 
-                {/* Footer */}
-                <footer className="w-full border-t border-neutral-200 dark:border-neutral-800 py-6 text-center text-sm text-neutral-500 dark:text-neutral-400">
-                    &copy; {new Date().getFullYear()} SPK TOPSIS. Dibuat dengan ❤️ oleh Gusti Randa.
-                </footer>
+                    {/* Footer */}
+                    <footer className="relative z-10 w-full border-t border-white/5 py-8 text-center text-sm text-neutral-500">
+                        <div className="max-w-7xl mx-auto px-6 md:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <p>&copy; {new Date().getFullYear()} TOPSIS. Hak Cipta Dilindungi.</p>
+                            <div className="flex gap-4">
+                                <a href="#" className="hover:text-emerald-400 transition-colors">Kebijakan Privasi</a>
+                                <a href="#" className="hover:text-emerald-400 transition-colors">Syarat & Ketentuan</a>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
             </div>
         </>
     );

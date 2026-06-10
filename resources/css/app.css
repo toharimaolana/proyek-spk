@@ -68,6 +68,7 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+
     *,
     ::after,
     ::before,
@@ -155,5 +156,17 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    .glass-panel {
+        @apply bg-white/10 dark:bg-black/20 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)];
+    }
+    .glass-card {
+        @apply bg-white/5 dark:bg-black/40 backdrop-blur-lg border border-white/10 dark:border-white/5 shadow-xl hover:bg-white/10 dark:hover:bg-black/50 transition-all duration-300;
+    }
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-600;
     }
 }
